@@ -1,0 +1,126 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: group-buy-gateway
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:9094}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      retries: 0
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+    # 允许前端请求
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: user-service
+          uri: ${USER_URI:http://localhost:8093}
+          predicates:
+            - Path=/api/v1/user/**
+        - id: account-service
+          uri: ${ACCOUNT_URI:http://localhost:8092}
+          predicates:
+            - Path=/api/v1/account/**
+        - id: product-service
+          uri: ${PRODUCT_URI:http://localhost:8094}
+          predicates:
+            - Path=/api/v1/product/**
+        - id: promotion-service
+          uri: ${PROMOTION_URI:http://localhost:8095}
+          predicates:
+            - Path=/api/v1/promotion/**
+        - id: activity-service
+          uri: ${ACTIVITY_URI:http://localhost:8096}
+          predicates:
+            - Path=/api/v1/market/**
+        - id: tag-service
+          uri: ${TAG_URI:http://localhost:8097}
+          predicates:
+            - Path=/api/v1/tag/**
+        - id: order-service
+          uri: ${ORDER_URI:http://localhost:8098}
+          predicates:
+            - Path=/api/v1/trade/**
+        - id: pay-service
+          uri: ${PAY_URI:http://localhost:8099}
+          predicates:
+            - Path=/api/v1/pay/**
+        - id: comment-service
+          uri: ${COMMENT_URI:http://localhost:8100}
+          predicates:
+            - Path=/api/v1/comment/**
+        - id: search-service
+          uri: ${SEARCH_URI:http://localhost:8101}
+          predicates:
+            - Path=/api/v1/search/**
+        - id: notify-service
+          uri: ${NOTIFY_URI:http://localhost:8102}
+          predicates:
+            - Path=/api/v1/notify/**
+        - id: log-service
+          uri: ${LOG_URI:http://localhost:8106}
+          predicates:
+            - Path=/api/v1/log/**
+        - id: risk-service
+          uri: ${RISK_URI:http://localhost:8103}
+          predicates:
+            - Path=/api/v1/risk/**
+        - id: shortlink-service
+          uri: ${SHORTLINK_URI:http://localhost:8104}
+          predicates:
+            - Path=/api/v1/shortlink/**
+        - id: inventory-service
+          uri: ${INVENTORY_URI:http://localhost:8105}
+          predicates:
+            - Path=/api/v1/inventory/**
+        # Temporary compatibility route for APIs that are still in the original monolith.
+        - id: market-app-compat-service
+          uri: ${MARKET_APP_URI:http://localhost:8091}
+          predicates:
+            - Path=/api/v1/gbm/**
+
+gateway:
+  auth:
+    enabled: ${GATEWAY_AUTH_ENABLED:true}
+    jwt-secret: ${JWT_SECRET:group-buy-microservices-demo-secret-key}
+    white-list:
+      - /api/v1/user/login
+      - /api/v1/user/register
+      - /api/v1/user/health
+      - /api/v1/user/list
+      - /api/v1/user/persistence
+      - /api/v1/product/health
+      - /api/v1/promotion/health
+      - /api/v1/market/health
+      - /api/v1/tag/health
+      - /api/v1/trade/health
+      - /api/v1/pay/health
+      - /api/v1/comment/health
+      - /api/v1/search/health
+      - /api/v1/notify/health
+      - /api/v1/log/**
+      - /api/v1/risk/health
+      - /api/v1/shortlink/health
+      - /api/v1/inventory/health
+      - /api/v1/account/health
+      - /actuator/**
+  access-log:
+    enabled: ${GATEWAY_ACCESS_LOG_ENABLED:true}
+    topic: ${GATEWAY_ACCESS_LOG_TOPIC:group-buy-gateway-access-log}
+
+logging:
+  level:
+    cn.bugstack.gateway: info
+    org.springframework.cloud.gateway: info

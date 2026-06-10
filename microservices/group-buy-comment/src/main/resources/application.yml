@@ -1,0 +1,12 @@
+server:
+  port: 8100
+
+spring:
+  application:
+    name: group-buy-comment
+  cloud:
+    nacos:
+      discovery:
+        # demo 默认关闭 Nacos，可独立启动；接入注册中心时设 NACOS_ENABLED=true
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}

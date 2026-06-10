@@ -1,0 +1,57 @@
+26-06-02.14:37:15.865 [main            ] INFO  Application            - Starting Application using Java 1.8.0_461 on Legion-Y7000P with PID 30812 (D:\java-project\java-ai\group-buy-market-2-20-xfg-redis-cache\microservices\group-buy-activity\target\classes started by like in D:\java-project\java-ai\group-buy-market-2-20-xfg-redis-cache\microservices)
+26-06-02.14:37:15.866 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-06-02.14:37:15.890 [main            ] WARN  NacosConfigDataLoader  - [Nacos Config] config[dataId=group-buy-activity.yaml, group=DEFAULT_GROUP] is empty
+26-06-02.14:37:16.556 [main            ] INFO  RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+26-06-02.14:37:16.558 [main            ] INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+26-06-02.14:37:16.585 [main            ] INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 0 Redis repository interfaces.
+26-06-02.14:37:16.742 [main            ] INFO  GenericScope           - BeanFactory id=00bbfb70-76c7-3fd4-9b56-bed2115e492f
+26-06-02.14:37:16.847 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'redisClientConfig' of type [cn.bugstack.config.RedisClientConfig$$EnhancerBySpringCGLIB$$78cc706] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.852 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration' of type [org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.853 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.853 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'loadBalancerClientsDefaultsMappingsProvider' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration$$Lambda$509/0x00000007c059b828] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.855 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'defaultsBindHandlerAdvisor' of type [org.springframework.cloud.commons.config.DefaultsBindHandlerAdvisor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.859 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'redis.sdk.config-cn.bugstack.config.RedisClientConfigProperties' of type [cn.bugstack.config.RedisClientConfigProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:16.960 [main            ] INFO  Version                - Redisson 3.26.0
+26-06-02.14:37:17.427 [redisson-netty-1-4] INFO  ConnectionsHolder      - 1 connections initialized for 127.0.0.1/127.0.0.1:16379
+26-06-02.14:37:17.444 [redisson-netty-1-13] INFO  ConnectionsHolder      - 5 connections initialized for 127.0.0.1/127.0.0.1:16379
+26-06-02.14:37:17.491 [main            ] INFO  PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'redissonClient' of type [org.redisson.Redisson] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+26-06-02.14:37:17.634 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port(s): 8096 (http)
+26-06-02.14:37:17.634 [main            ] INFO  AprLifecycleListener   - Loaded Apache Tomcat Native library [2.0.9] using APR version [1.7.6].
+26-06-02.14:37:17.634 [main            ] INFO  AprLifecycleListener   - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+26-06-02.14:37:17.634 [main            ] INFO  AprLifecycleListener   - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+26-06-02.14:37:17.639 [main            ] INFO  AprLifecycleListener   - OpenSSL successfully initialized [OpenSSL 3.5.0 8 Apr 2025]
+26-06-02.14:37:17.644 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8096"]
+26-06-02.14:37:17.645 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-06-02.14:37:17.645 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/9.0.75]
+26-06-02.14:37:17.740 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-06-02.14:37:17.740 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1849 ms
+26-06-02.14:37:18.335 [main            ] INFO  FeignClientFactoryBean - For 'group-buy-market-account' URL not provided. Will try picking an instance via load-balancing.
+26-06-02.14:37:21.201 [main            ] INFO  InetUtils              - Cannot determine local hostname
+26-06-02.14:37:21.231 [main            ] WARN  LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+26-06-02.14:37:21.236 [main            ] INFO  EndpointLinksResolver  - Exposing 1 endpoint(s) beneath base path '/actuator'
+26-06-02.14:37:21.310 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8096"]
+26-06-02.14:37:21.312 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8096 is already in use
+26-06-02.14:37:21.334 [main            ] INFO  Http11NioProtocol      - Pausing ProtocolHandler ["http-nio-8096"]
+26-06-02.14:37:21.334 [main            ] INFO  StandardService        - Stopping service [Tomcat]
+26-06-02.14:37:21.337 [main            ] INFO  Http11NioProtocol      - Stopping ProtocolHandler ["http-nio-8096"]
+26-06-02.14:37:21.337 [main            ] INFO  Http11NioProtocol      - Destroying ProtocolHandler ["http-nio-8096"]
+26-06-02.14:37:21.347 [main            ] INFO  ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+26-06-02.14:37:21.360 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8096 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8096 or configure this application to listen on another port.
+
+26-06-02.14:37:22.335 [Thread-5        ] WARN  HttpClientBeanHolder   - [HttpClientBeanHolder] Start destroying common HttpClient
+26-06-02.14:37:22.335 [Thread-10       ] WARN  NotifyCenter           - [NotifyCenter] Start destroying Publisher
+26-06-02.14:37:22.335 [Thread-10       ] WARN  NotifyCenter           - [NotifyCenter] Destruction of the end

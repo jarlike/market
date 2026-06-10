@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn -pl group-buy-market-infrastructure -am -DskipTests compile)",
+      "Bash(mvn -pl group-buy-market-infrastructure -am -DskipTests -q compile)",
+      "Bash(bash *)",
+      "Bash([ -f \"$F\" ])"
+    ]
+  }
+}

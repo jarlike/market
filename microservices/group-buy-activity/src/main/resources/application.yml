@@ -1,0 +1,25 @@
+spring:
+  application:
+    # 迁移后的微服务名（原单体为 group-buy-market）
+    name: group-buy-activity
+  config:
+    # 可选导入 Nacos 配置；optional 前缀保证 Nacos 不可达/无该 dataId 时应用仍可正常启动
+    import: optional:nacos:group-buy-activity.yaml
+  profiles:
+    active: dev
+  # 统一 HTTP 出入参的日期格式为 "yyyy-MM-dd HH:mm:ss"
+  # 否则 Date 字段默认只认 ISO-8601/时间戳，传 "2026-06-01 12:00:00" 这类空格格式会 400 Bad Request
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  cloud:
+    nacos:
+      discovery:
+        # 默认关闭注册，脱离 Nacos 也能独立启动；接入注册中心时设 NACOS_ENABLED=true
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        file-extension: yaml

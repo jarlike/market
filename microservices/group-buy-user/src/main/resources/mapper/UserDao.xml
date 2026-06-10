@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.bugstack.user.dao.UserDao">
+
+    <resultMap id="userMap" type="cn.bugstack.user.model.User">
+        <result property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="queryByUsername" resultMap="userMap">
+        SELECT user_id, username, password, nickname, create_time
+        FROM `user`
+        WHERE username = #{username}
+        LIMIT 1
+    </select>
+
+    <select id="queryByUserId" resultMap="userMap">
+        SELECT user_id, username, password, nickname, create_time
+        FROM `user`
+        WHERE user_id = #{userId}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="cn.bugstack.user.model.User">
+        INSERT INTO `user` (user_id, username, password, nickname, create_time, update_time)
+        VALUES (#{userId}, #{username}, #{password}, #{nickname}, #{createTime}, #{createTime})
+    </insert>
+
+    <select id="list" resultMap="userMap">
+        SELECT user_id, username, '' AS password, nickname, create_time
+        FROM `user`
+        ORDER BY id DESC
+        LIMIT 100
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(1)
+        FROM `user`
+    </select>
+
+</mapper>

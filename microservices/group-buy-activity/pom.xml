@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cn.bugstack.microservices</groupId>
+        <artifactId>group-buy-microservices</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>group-buy-activity</artifactId>
+    <description>活动服务：拼团营销试算(domain/activity)。Web/MyBatis/Redisson/工具经 group-buy-common 传递。</description>
+
+    <dependencies>
+        <!-- 公共库(含 web/mybatis/redisson/工具，传递依赖) -->
+        <dependency>
+            <groupId>cn.bugstack.microservices</groupId>
+            <artifactId>group-buy-common</artifactId>
+        </dependency>
+        <!-- 运行时数据库驱动 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+        <!-- 配置中心(注册发现 nacos-discovery 由父 pom 公共引入) -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>group-buy-activity</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>cn.bugstack.ActivityApplication</mainClass>
+                    <layout>JAR</layout>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

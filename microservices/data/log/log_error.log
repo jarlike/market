@@ -1,0 +1,20 @@
+26-06-02.14:37:15.890 [main            ] WARN  NacosConfigDataLoader  - [Nacos Config] config[dataId=group-buy-activity.yaml, group=DEFAULT_GROUP] is empty
+26-06-02.14:37:21.231 [main            ] WARN  LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+26-06-02.14:37:21.312 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8096 is already in use
+26-06-02.14:37:21.360 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8096 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8096 or configure this application to listen on another port.
+
+26-06-02.14:37:22.335 [Thread-5        ] WARN  HttpClientBeanHolder   - [HttpClientBeanHolder] Start destroying common HttpClient
+26-06-02.14:37:22.335 [Thread-10       ] WARN  NotifyCenter           - [NotifyCenter] Start destroying Publisher
+26-06-02.14:37:22.335 [Thread-10       ] WARN  NotifyCenter           - [NotifyCenter] Destruction of the end

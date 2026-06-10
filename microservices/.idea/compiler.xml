@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="group-buy-comment" />
+        <module name="group-buy-user" />
+        <module name="group-buy-risk" />
+        <module name="group-buy-promotion" />
+        <module name="group-buy-common" />
+        <module name="group-buy-pay" />
+        <module name="group-buy-product" />
+        <module name="group-buy-notify" />
+        <module name="group-buy-gateway" />
+        <module name="group-buy-log" />
+        <module name="group-buy-order" />
+        <module name="group-buy-shortlink" />
+        <module name="group-buy-activity" />
+        <module name="group-buy-inventory" />
+        <module name="group-buy-tag" />
+        <module name="group-buy-search" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="group-buy-activity" options="-parameters" />
+      <module name="group-buy-comment" options="-parameters" />
+      <module name="group-buy-common" options="-parameters" />
+      <module name="group-buy-gateway" options="-parameters" />
+      <module name="group-buy-inventory" options="-parameters" />
+      <module name="group-buy-log" options="-parameters" />
+      <module name="group-buy-notify" options="-parameters" />
+      <module name="group-buy-order" options="-parameters" />
+      <module name="group-buy-pay" options="-parameters" />
+      <module name="group-buy-product" options="-parameters" />
+      <module name="group-buy-promotion" options="-parameters" />
+      <module name="group-buy-risk" options="-parameters" />
+      <module name="group-buy-search" options="-parameters" />
+      <module name="group-buy-shortlink" options="-parameters" />
+      <module name="group-buy-tag" options="-parameters" />
+      <module name="group-buy-user" options="-parameters" />
+    </option>
+  </component>
+</project>

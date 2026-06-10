@@ -1,0 +1,38 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: group-buy-user
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:13306}/${MYSQL_DATABASE:group_buy_market}?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: flyway_schema_history_user
+    baseline-on-migrate: true
+    baseline-version: 0
+    validate-on-migrate: true
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: cn.bugstack.user.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+user:
+  jwt:
+    secret: ${JWT_SECRET:group-buy-microservices-demo-secret-key}
+    expire-millis: ${JWT_EXPIRE_MILLIS:7200000}
+
+logging:
+  level:
+    cn.bugstack.user: info

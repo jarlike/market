@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.bugstack.log.dao.GatewayAccessLogDao">
+
+    <resultMap id="accessLogMap" type="cn.bugstack.log.model.GatewayAccessLog">
+        <id property="id" column="id"/>
+        <result property="logId" column="log_id"/>
+        <result property="traceId" column="trace_id"/>
+        <result property="requestTime" column="request_time"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="clientIp" column="client_ip"/>
+        <result property="method" column="method"/>
+        <result property="path" column="path"/>
+        <result property="queryString" column="query_string"/>
+        <result property="routeId" column="route_id"/>
+        <result property="targetUri" column="target_uri"/>
+        <result property="tokenPresent" column="token_present"/>
+        <result property="authStatus" column="auth_status"/>
+        <result property="statusCode" column="status_code"/>
+        <result property="costMs" column="cost_ms"/>
+        <result property="userAgent" column="user_agent"/>
+        <result property="requestBodyDigest" column="request_body_digest"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="columns">
+        id, log_id, trace_id, request_time, user_id, user_name, client_ip, method, path,
+        query_string, route_id, target_uri, token_present, auth_status, status_code, cost_ms,
+        user_agent, request_body_digest, create_time
+    </sql>
+
+    <insert id="insertIgnore" parameterType="cn.bugstack.log.model.GatewayAccessLog">
+        INSERT IGNORE INTO gateway_access_log (
+            log_id, trace_id, request_time, user_id, user_name, client_ip, method, path,
+            query_string, route_id, target_uri, token_present, auth_status, status_code,
+            cost_ms, user_agent, request_body_digest, create_time
+        ) VALUES (
+            #{logId}, #{traceId}, #{requestTime}, #{userId}, #{userName}, #{clientIp}, #{method}, #{path},
+            #{queryString}, #{routeId}, #{targetUri}, #{tokenPresent}, #{authStatus}, #{statusCode},
+            #{costMs}, #{userAgent}, #{requestBodyDigest}, #{createTime}
+        )
+    </insert>
+
+    <select id="queryByTraceId" resultMap="accessLogMap">
+        SELECT <include refid="columns"/>
+        FROM gateway_access_log
+        WHERE trace_id = #{traceId}
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <select id="latest" resultMap="accessLogMap">
+        SELECT <include refid="columns"/>
+        FROM gateway_access_log
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+    <sql id="where">
+        <where>
+            <if test="traceId != null and traceId != ''">
+                AND trace_id = #{traceId}
+            </if>
+            <if test="userId != null and userId != ''">
+                AND user_id = #{userId}
+            </if>
+            <if test="path != null and path != ''">
+                AND path LIKE CONCAT('%', #{path}, '%')
+            </if>
+            <if test="routeId != null and routeId != ''">
+                AND route_id = #{routeId}
+            </if>
+            <if test="statusCode != null">
+                AND status_code = #{statusCode}
+            </if>
+            <if test="startTime != null">
+                AND request_time <![CDATA[>=]]> #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND request_time <![CDATA[<=]]> #{endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(1)
+        FROM gateway_access_log
+        <include refid="where"/>
+    </select>
+
+    <select id="page" resultMap="accessLogMap">
+        SELECT <include refid="columns"/>
+        FROM gateway_access_log
+        <include refid="where"/>
+        ORDER BY id DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+</mapper>

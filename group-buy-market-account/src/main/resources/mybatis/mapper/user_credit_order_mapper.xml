@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.bugstack.account.dao.IUserCreditOrderDao">
+
+    <insert id="insert" parameterType="cn.bugstack.account.dao.po.UserCreditOrder">
+        insert into user_credit_order
+            (user_id, order_id, trade_name, trade_type, amount, out_biz_no, create_time, update_time)
+        values
+            (#{userId}, #{orderId}, #{tradeName}, #{tradeType}, #{amount}, #{outBizNo}, now(), now())
+    </insert>
+
+</mapper>
